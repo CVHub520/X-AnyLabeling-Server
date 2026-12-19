@@ -1,3 +1,15 @@
+## `v0.0.16` (Dec 19, 2026)
+
+### 🚀 New Features
+
+- Add MiniCPM-OCR 1.0 support for text recognition and document parsing
+
+### 🌟 Contributors
+
+A total of 1 developer contributed to this release.
+
+Thank @CVHub520
+
 ## `v0.0.15` (Nov 05, 2026)
 
 ### 🚀 New Features
