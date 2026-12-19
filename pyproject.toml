@@ -61,6 +61,12 @@ transformers = [
     "qwen_vl_utils",
 ]
 
+minicpm_ocr = [
+    "transformers==5.22.1",
+    "torch",
+    "torchvision",
+]
+
 unlimited_ocr_2_sglang = [
     "sglang @ https://huggingface.co/baidu/Unlimited-OCR-2/resolve/c14071b549f4fcab10909f3c4acc6a2edb366947/wheel/sglang-0.5.20.dev13%2Bg75b9b06b02-py3-none-any.whl#sha256=576c71dab3cacad843f6870739494e13b2e8169a69cc038f84395d6503e801ea",
     "fastokens==0.3.2",

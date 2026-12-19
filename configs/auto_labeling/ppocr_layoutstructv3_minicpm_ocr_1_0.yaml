@@ -1,0 +1,50 @@
+model_id: ppocr_layoutstructv3_minicpm_ocr_1_0
+display_name: "MiniCPM-OCR 1.0 (Layout)"
+batch_processing_mode: "default"
+
+capabilities:
+  ppocr_pipeline: true
+
+params:
+  layout:
+    model_path: "PaddlePaddle/PP-DocLayoutV3_safetensors"
+    # cuda | cuda:0 | cuda:1 | cpu
+    device: "cuda:0"
+    use_class_thresholds: true
+    threshold:
+      paragraph_title: 0.30
+      text: 0.40
+      seal: 0.45
+      formula: 0.30
+      abstract: 0.50
+      algorithm: 0.50
+      aside_text: 0.50
+      chart: 0.50
+      content: 0.50
+      doc_title: 0.50
+      figure_title: 0.50
+      footer: 0.50
+      footnote: 0.50
+      formula_number: 0.50
+      header: 0.28
+      image: 0.50
+      number: 0.50
+      reference: 0.50
+      reference_content: 0.50
+      table: 0.50
+      vision_footnote: 0.50
+  content:
+    # transformers | openai
+    backend: transformers
+    model_path: "openbmb/MiniCPM-OCR-1.0"
+    # cuda | cuda:0 | cpu
+    device: "cuda:0"
+    max_new_tokens: 8192
+    # OpenAI-compatible self-hosted recognition service
+    api_url: "http://127.0.0.1:8080/v1"
+    served_model: "MiniCPM-OCR-1.0"
+    # Optional authentication via MINICPM_OCR_API_KEY.
+    request_timeout: 300
+    stream: false
+
+widgets: []

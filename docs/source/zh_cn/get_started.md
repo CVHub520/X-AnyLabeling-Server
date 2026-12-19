@@ -60,6 +60,7 @@ uv pip install -e .[all]
 | SAM 2 / SAM 3 / SAM 3.1 Video | 使用 Python 3.12、PyTorch 2.7+ 和 CUDA 12.6+；运行 `uv pip install -e '.[sam3]'`。SAM 3.1 Video 使用内置推理代码和 PyTorch 标准注意力，无需 FlashAttention |
 | LocateAnything | 建议单独环境并安装 `.[locateanything]`，其 Transformers 版本要求为 `>=4.50,<5` |
 | Xiaomi-Lens-0 | 执行 `uv pip install -e '.[xiaomi_lens]'` 安装固定版本的上游推理包和 Transformers 5.4.0 |
+| MiniCPM-OCR 1.0 | 执行 `uv pip install -e '.[minicpm_ocr]'`。在 `configs/models.yaml` 中取消注释 `minicpm_ocr_1_0`（Remote-Server）或 `ppocr_layoutstructv3_minicpm_ocr_1_0`（文档解析） |
 | Unlimited-OCR-2 | 原生 CUDA/Triton 推理执行 `uv pip install -e '.[unlimited_ocr_2]'`，使用 Transformers 4.52.1；独立 SGLang 服务在其运行环境执行 `uv pip install -e '.[unlimited_ocr_2_sglang]'`。两个后端需要不同的 Transformers 版本，启动与分页窗口配置见[文档服务说明](../en/unlimited_ocr_2.md) |
 | WeVisOne-VL | 本地推理执行 `uv pip install -e '.[wevisone_vl]'` 安装固定版本的上游推理包和 Transformers 5.12.1 |
 | RelateAnything | 执行 `uv pip install -e '.[relateanything]'`；上游依赖需要 Python 3.12+，可能与使用其他 Transformers 版本的模型冲突 |

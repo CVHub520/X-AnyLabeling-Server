@@ -25,6 +25,8 @@ enabled_models:
   # - rexomni
   # - pp_doclayout_v3
   # - paddleocr_vl_1_5
+  # - minicpm_ocr_1_0
   # - unlimited_ocr_2
   # - ppocr_layoutstructv3_vl_1_5
+  # - ppocr_layoutstructv3_minicpm_ocr_1_0
   # - geco2

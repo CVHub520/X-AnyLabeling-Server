@@ -36,6 +36,11 @@ class PaddleOCRVL15(BaseModel):
             .eval()
         )
         self.processor = AutoProcessor.from_pretrained(model_path)
+        processor = self.processor.image_processor
+        self.min_pixels = (
+            getattr(processor, "min_pixels", None)
+            or processor.size["shortest_edge"]
+        )
 
         self.prompts = {
             "ocr": "OCR:",
@@ -171,7 +176,7 @@ class PaddleOCRVL15(BaseModel):
             return_tensors="pt",
             images_kwargs={
                 "size": {
-                    "shortest_edge": self.processor.image_processor.min_pixels,
+                    "shortest_edge": self.min_pixels,
                     "longest_edge": max_pixels,
                 }
             },
@@ -233,7 +238,7 @@ class PaddleOCRVL15(BaseModel):
             return_tensors="pt",
             images_kwargs={
                 "size": {
-                    "shortest_edge": self.processor.image_processor.min_pixels,
+                    "shortest_edge": self.min_pixels,
                     "longest_edge": max_pixels,
                 }
             },

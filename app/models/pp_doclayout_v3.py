@@ -102,8 +102,18 @@ class PPDocLayoutV3(BaseModel):
         with torch.no_grad():
             outputs = self.model(**inputs)
 
+        threshold = 0.5
+        if self.params.get("use_class_thresholds", False):
+            threshold = min(
+                threshold,
+                conf_threshold,
+                *thresholds_by_id.values(),
+                *thresholds_by_label.values(),
+            )
         results = self.processor.post_process_object_detection(
-            outputs, target_sizes=[pil_image.size[::-1]]
+            outputs,
+            threshold=threshold,
+            target_sizes=[pil_image.size[::-1]],
         )
 
         shapes = []
