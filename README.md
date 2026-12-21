@@ -1,7 +1,7 @@
 <div align="center">
   <p>
     <a href="https://github.com/CVHub520/X-AnyLabeling/" target="_blank">
-      <img alt="X-AnyLabeling" height="200px" src="https://github.com/user-attachments/assets/0714a182-92bd-4b47-b48d-1c5d7c225176"></a>
+      <img alt="X-AnyLabeling" height="200px" src="assets/logo/logo.png"></a>
   </p>
 
   <h3 align="center">
@@ -17,7 +17,11 @@
 
 ![](https://user-images.githubusercontent.com/18329471/234640541-a6a65fbc-d7a5-4ec3-9b65-55305b01a7aa.png)
 
-<img alt="X-AnyLabeling-Server Logo" src="assets/logo/X-AnyLabeling-Server.png" style="width:100%;display:block;" />
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=60uvhLwkADg">
+    <img src="assets/video-cover-en.jpg" alt="Watch X-AnyLabeling in action" width="100%" />
+  </a>
+</p>
 
 ## About
 
