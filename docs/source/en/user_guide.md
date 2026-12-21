@@ -106,8 +106,7 @@ widgets:
 ```
 
 **Capabilities Guidance:**
-- `capabilities` is used for module-specific client routing rather than generic auto-labeling UI presentation.
-- If a model declares `capabilities`, clients may hide it from the general Remote-Server dropdown and surface it only in dedicated panels.
+- The client uses `capabilities` to select the appropriate interface. For example, `ppocr_pipeline` activates a dedicated panel, while `image_generation` enables image previews and history in Remote-Server.
 - Use clear keys and stable semantics to keep client behavior predictable.
 
 See [Widget Reference](./configuration.md#2-model-configuration) for details.

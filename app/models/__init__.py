@@ -78,6 +78,11 @@ class BaseModel(ABC):
             "widgets": self.config.get("widgets", []),
             "params": self.params,
             "capabilities": self.config.get("capabilities", {}),
+            **(
+                {"generation": self.config["generation"]}
+                if "generation" in self.config
+                else {}
+            ),
             "batch_processing_mode": self.config.get(
                 "batch_processing_mode", "default"
             ),

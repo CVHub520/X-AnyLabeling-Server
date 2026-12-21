@@ -20,6 +20,7 @@ enabled_models:
   # - groundingpi
   # - xiaomi_lens
   # - wevisone_vl
+  # - flux_fill
   # - groundanything
   # - groundanything_vlm
   # - rexomni

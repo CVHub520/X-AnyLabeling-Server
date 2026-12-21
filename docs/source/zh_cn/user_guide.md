@@ -101,7 +101,7 @@ widgets:
 
 ### 1.4 声明专项能力
 
-`capabilities` 用于将模型路由到专用客户端模块，而不是普通的 Remote-Server 下拉列表：
+客户端通过 `capabilities` 选择交互方式。例如，`image_generation` 在 Remote-Server 面板启用生图预览和历史记录。以下配置将模型交给专用的 OCR 面板。
 
 ```yaml
 capabilities:

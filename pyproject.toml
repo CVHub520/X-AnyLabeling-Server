@@ -44,6 +44,16 @@ dev = [
     "flake8",
 ]
 
+flux_fill = [
+    "torch>=2.4",
+    "diffusers==0.35.2",
+    "transformers==4.51.3",
+    "accelerate>=1.2",
+    "bitsandbytes==0.48.2",
+    "sentencepiece",
+    "protobuf",
+]
+
 relateanything = [
     "relsgg @ https://github.com/Maelic/RelateAnything/archive/fc626d0d58113efcc8b08252c168a7ad529a171f.zip",
     "huggingface-hub",

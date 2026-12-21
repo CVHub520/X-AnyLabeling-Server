@@ -1,0 +1,28 @@
+model_id: flux_fill
+display_name: "FLUX.1 Fill (NF4)"
+batch_processing_mode: null
+
+capabilities:
+  image_generation: true
+
+generation:
+  output_dir: "${Workspace}/generations/${model_id}"
+  requires_marks: true
+
+params:
+  model_path: "black-forest-labs/FLUX.1-Fill-dev"
+  quantized_path: "diffusers/FLUX.1-Fill-dev-nf4"
+  resolution: 640
+  num_inference_steps: 24
+  guidance_scale: 30.0
+
+widgets:
+  - name: add_pos_rect
+    value: null
+  - name: button_clear
+    value: null
+  - name: edit_text
+    value: null
+    placeholder: "Describe what should appear inside the rectangles..."
+  - name: button_send
+    value: null

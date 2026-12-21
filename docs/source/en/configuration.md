@@ -252,8 +252,25 @@ widgets:                          # Optional: UI components (see table below)
 **Capabilities Metadata (Optional):**
 
 - Use `capabilities` to expose module-specific model abilities to clients.
-- Models with non-empty `capabilities` are intended for specialized integrations and can be filtered out from the general Remote-Server model dropdown in X-AnyLabeling.
+- The client routes `ppocr_pipeline` models to a dedicated panel. Models with `image_generation: true` appear in the Remote-Server dropdown.
 - Keep `capabilities` values stable and machine-readable (boolean or structured dictionary) so clients can route them reliably.
+
+**Image generation**
+
+Set the output template in the server model YAML, for example `configs/auto_labeling/flux_fill.yaml`. The client resolves the template on its own machine and saves the generated PNGs and `history.json`. Set `requires_marks` to `true` for models that require a selection.
+
+```yaml
+capabilities:
+  image_generation: true
+
+generation:
+  output_dir: "${Workspace}/generations/${model_id}"
+  requires_marks: true
+```
+
+Start the template with `${Workspace}` (client workspace), `${image_dir}` (source directory) or `${dataset_dir}` (its parent). Use forward slashes and include `${model_id}` as a path segment. Absolute paths and parent traversal are not supported. Workspace paths include a dataset name and directory hash to distinguish sources. The client appends the source image stem unless the template already includes `${image_stem}`.
+
+For example, with `${dataset_dir}/${model_id}` the client saves results for `/data/images/frame.jpg` under `/data/flux_fill/frame/`. Restart the server and reconnect the client after editing the model YAML.
 
 **Widget Configuration:**
 

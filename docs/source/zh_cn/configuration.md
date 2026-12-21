@@ -193,9 +193,27 @@ widgets:
 | `model_id` | 是 | 全局唯一，通常与文件名一致 |
 | `display_name` | 是 | 桌面端显示名称 |
 | `batch_processing_mode` | 否 | `default`、`text_prompt` 或 `video` |
-| `capabilities` | 否 | 供专项客户端模块识别的稳定能力元数据 |
+| `capabilities` | 否 | 供客户端识别模型能力的元数据 |
+| `generation` | 否 | 图像生成模型的输出目录模板和选区要求 |
 | `params` | 否 | 传递给模型实现的运行参数 |
 | `widgets` | 否 | 桌面端展示的交互控件 |
+
+#### 图像生成
+
+在 Server 的单模型配置文件（如 `configs/auto_labeling/flux_fill.yaml`）中设置保存路径。客户端在本机解析模板并保存 PNG 和 `history.json`。模型需要选区时，将 `requires_marks` 设为 `true`。
+
+```yaml
+capabilities:
+  image_generation: true
+
+generation:
+  output_dir: "${Workspace}/generations/${model_id}"
+  requires_marks: true
+```
+
+模板以 `${Workspace}`（客户端工作目录）、`${image_dir}`（原图所在目录）或 `${dataset_dir}`（原图目录的上一级）开头，使用正斜杠分隔，包含独立的 `${model_id}` 目录。模板不支持绝对路径和 `..`。工作目录模式下，客户端会用数据集名称和目录哈希区分不同来源。若模板已包含 `${image_stem}`，则直接按模板保存，否则会自动添加以原图文件名（不含扩展名）命名的子目录。
+
+例如，设置 `${dataset_dir}/${model_id}` 后，`/data/images/frame.jpg` 的生成结果会保存在客户端的 `/data/flux_fill/frame/`。修改配置后重启 Server 并重新连接客户端。
 
 #### 批处理模式
 
