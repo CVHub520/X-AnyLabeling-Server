@@ -551,10 +551,15 @@ class SegmentAnything3Video(BaseModel):
         if not session.text_prompt and not session.is_point_prompt:
             return {"error": "No text prompt or point prompt set for session"}
 
+        last_valid = max(len(session.frames) - 1, 0)
         if start_frame is not None:
-            start_frame = start_frame - session.start_frame_index
+            start_frame = min(
+                max(start_frame - session.start_frame_index, 0), last_valid
+            )
         if end_frame is not None:
-            end_frame = end_frame - session.start_frame_index
+            end_frame = min(
+                max(end_frame - session.start_frame_index, 0), last_valid
+            )
 
         task_id = str(uuid.uuid4())
         task = _PropagationTask(task_id, session_id, start_frame, end_frame)
@@ -677,12 +682,16 @@ class SegmentAnything3Video(BaseModel):
 
         rel_start = None
         rel_end = None
-        if start_frame is not None:
-            rel_start = start_frame - session.start_frame_index
-        if end_frame is not None:
-            rel_end = end_frame - session.start_frame_index
-
         total_frames = len(session.frames)
+        last_valid = max(total_frames - 1, 0)
+        if start_frame is not None:
+            rel_start = min(
+                max(start_frame - session.start_frame_index, 0), last_valid
+            )
+        if end_frame is not None:
+            rel_end = min(
+                max(end_frame - session.start_frame_index, 0), last_valid
+            )
         start_frame_offset = session.start_frame_index
         orig_height, orig_width = self._get_frame_dimensions(session.frames)
         text_prompt = (
@@ -702,8 +711,28 @@ class SegmentAnything3Video(BaseModel):
         )
         if rel_start is not None:
             request_dict["start_frame_index"] = rel_start
+
+        expected_frames = total_frames
         if rel_end is not None:
-            request_dict["max_frame_num_to_track"] = rel_end
+            # max_frame_num_to_track is a number of frames to advance from
+            # start_frame_idx, not an absolute end index. Clients send an
+            # inclusive absolute end frame, so subtract the start offset.
+            track_from = rel_start
+            if track_from is None:
+                track_from = (
+                    session.last_prompt_frame - session.start_frame_index
+                    if session.last_prompt_frame is not None
+                    else 0
+                )
+                track_from = min(max(track_from, 0), last_valid)
+            track_count = max(rel_end - track_from, 0)
+            request_dict["max_frame_num_to_track"] = track_count
+            expected_frames = track_count + 1
+            logger.info(
+                f"Propagation range: start={track_from}, end={rel_end}, "
+                f"frames={expected_frames} (client asked "
+                f"{start_frame}..{end_frame})"
+            )
 
         bf16_context = None
         try:
@@ -744,7 +773,11 @@ class SegmentAnything3Video(BaseModel):
                     "type": "progress",
                     "current_frame": absolute_frame_idx,
                     "total_frames": total_frames,
-                    "progress": frame_count / total_frames,
+                    "progress": (
+                        min(frame_count / expected_frames, 1.0)
+                        if expected_frames > 0
+                        else 0.0
+                    ),
                 }
 
                 if (
@@ -928,10 +961,25 @@ class SegmentAnything3Video(BaseModel):
                 session_id=task.session_id,
                 propagation_direction="forward",
             )
+            track_from = task.start_frame
+            if track_from is None:
+                track_from = (
+                    session.last_prompt_frame - session.start_frame_index
+                    if session.last_prompt_frame is not None
+                    else 0
+                )
+            expected_frames = total_frames
             if task.start_frame is not None:
                 request_dict["start_frame_index"] = task.start_frame
             if task.end_frame is not None:
-                request_dict["max_frame_num_to_track"] = task.end_frame
+                track_count = max(task.end_frame - track_from, 0)
+                request_dict["max_frame_num_to_track"] = track_count
+                expected_frames = track_count + 1
+                logger.info(
+                    f"Propagation range: start={track_from}, "
+                    f"end={task.end_frame}, frames={expected_frames} "
+                    f"(task {task.task_id})"
+                )
 
             bf16_context = None
             if torch.cuda.is_available():
@@ -970,7 +1018,9 @@ class SegmentAnything3Video(BaseModel):
                 with task.lock:
                     task.current_frame = frame_idx
                     task.progress = (
-                        frame_count / total_frames if total_frames > 0 else 0.0
+                        min(frame_count / expected_frames, 1.0)
+                        if expected_frames > 0
+                        else 0.0
                     )
 
             logger.info(
